@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8fc">
+  <title>astori-dev · Profile Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <style>
+    :root { --ink: #172033; --muted: #6b7280; --line: #e8ecf3; --surface: #fff; --canvas: #f6f8fc; --accent: #635bff; }
+    body { background: var(--canvas); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .navbar { background: rgba(255,255,255,.92); border-bottom: 1px solid var(--line); }
+    .brand-mark { width: 34px; height: 34px; display: inline-grid; place-items: center; border-radius: 11px; color: #fff; background: var(--accent); font-weight: 800; }
+    .dashboard { max-width: 1120px; }
+    .card { border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 8px 26px rgba(24,39,75,.045); }
+    .profile-cover { height: 115px; background: radial-gradient(circle at 85% 20%, #a7a3ff 0, transparent 26%), linear-gradient(120deg,#635bff,#8b7bff 60%,#c2bbff); border-radius: 18px 18px 0 0; }
+    .avatar { width: 96px; height: 96px; object-fit: cover; border: 5px solid white; margin-top: -50px; background: #eef0ff; }
+    .eyebrow { color: var(--muted); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .stat-value { font-size: 1.65rem; font-weight: 750; letter-spacing: -.04em; }
+    .stat-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: #f0efff; color: var(--accent); font-weight: 800; }
+    .contrib-img { width: 100%; min-height: 120px; object-fit: contain; }
+    .repo-item + .repo-item { border-top: 1px solid var(--line); }
+    .repo-dot { width: 10px; height: 10px; display: inline-block; border-radius: 50%; background: #f1e05a; }
+    .skeleton { color: #9aa2b1; }
+    a { text-decoration: none; }
+    .footer-note { color: var(--muted); font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container dashboard py-2">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="https://github.com/astori-dev">
+        <span class="brand-mark">a</span><span>Profile Dashboard</span>
+      </a>
+      <a class="btn btn-dark btn-sm rounded-pill px-3" href="https://github.com/astori-dev">View GitHub ↗</a>
+    </div>
+  </nav>
+
+  <main class="container dashboard py-4 py-lg-5">
+    <div class="mb-4">
+      <p class="eyebrow mb-2">Your corner of GitHub</p>
+      <h1 class="h2 fw-bold mb-1">Welcome, <span id="welcome-name">astori-dev</span></h1>
+      <p class="text-secondary mb-0">A quick look at your profile, public work, and contribution activity.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <section class="card overflow-hidden h-100" aria-labelledby="profile-heading">
+          <div class="profile-cover"></div>
+          <div class="card-body px-4 pb-4">
+            <img id="avatar" class="avatar rounded-circle" src="https://github.com/astori-dev.png" alt="astori-dev profile avatar">
+            <div class="d-flex align-items-start justify-content-between mt-3">
+              <div><h2 id="profile-heading" class="h4 fw-bold mb-0">astori-dev</h2><p id="login" class="text-secondary mb-0">@astori-dev</p></div>
+              <span class="badge text-bg-light border rounded-pill px-3 py-2">GitHub profile</span>
+            </div>
+            <p id="bio" class="mt-3 mb-3">Curious developer learning, creating, and sharing projects.</p>
+            <div class="d-flex flex-wrap gap-3 small text-secondary mb-4">
+              <span id="location" class="d-none">📍 <span></span></span>
+              <span id="company" class="d-none">🏢 <span></span></span>
+              <span id="joined" class="d-none">✦ <span></span></span>
+            </div>
+            <a id="profile-link" class="btn btn-primary rounded-pill px-4" href="https://github.com/astori-dev">Open profile ↗</a>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-lg-8">
+        <section aria-label="GitHub profile statistics" class="row g-3 mb-4">
+          <div class="col-6 col-md-3"><div class="card h-100"><div class="card-body"><div class="stat-icon mb-3">⌂</div><div class="eyebrow">Repositories</div><div id="repos-count" class="stat-value skeleton">—</div></div></div></div>
+          <div class="col-6 col-md-3"><div class="card h-100"><div class="card-body"><div class="stat-icon mb-3">☆</div><div class="eyebrow">Stars earned</div><div id="stars-count" class="stat-value skeleton">—</div></div></div></div>
+          <div class="col-6 col-md-3"><div class="card h-100"><div class="card-body"><div class="stat-icon mb-3">◎</div><div class="eyebrow">Followers</div><div id="followers-count" class="stat-value skeleton">—</div></div></div></div>
+          <div class="col-6 col-md-3"><div class="card h-100"><div class="card-body"><div class="stat-icon mb-3">⇄</div><div class="eyebrow">Following</div><div id="following-count" class="stat-value skeleton">—</div></div></div></div>
+        </section>
+
+        <section class="card mb-4" aria-labelledby="contributions-heading">
+          <div class="card-body p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+              <div><h2 id="contributions-heading" class="h5 fw-bold mb-1">Contribution activity</h2><p class="small text-secondary mb-0">Your contribution graph for the past year</p></div>
+              <a class="small fw-semibold" href="https://github.com/astori-dev?tab=overview">See GitHub activity ↗</a>
+            </div>
+            <a href="https://github.com/astori-dev?tab=overview" aria-label="Open GitHub contribution activity">
+              <img class="contrib-img" src="https://ghchart.rshah.org/635bff/astori-dev" alt="GitHub contributions chart for astori-dev" loading="lazy">
+            </a>
+            <p class="footer-note mb-0">Contribution graph provided by <a href="https://ghchart.rshah.org/">ghchart</a>. Visit GitHub for the full interactive graph.</p>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="repos-heading">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <div><h2 id="repos-heading" class="h5 fw-bold mb-1">Featured public repositories</h2><p class="small text-secondary mb-0">Recently updated projects</p></div>
+              <a class="small fw-semibold" href="https://github.com/astori-dev?tab=repositories">All repositories ↗</a>
+            </div>
+            <div id="repo-list"><p class="text-secondary small mb-0 py-3">Loading public repositories…</p></div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <p class="footer-note text-center mt-4 mb-0">Profile and repository details load from GitHub’s public API. Statistics reflect public data.</p>
+  </main>
+
+  <script>
+    const username = 'astori-dev';
+    const api = 'https://api.github.com';
+    const number = value => new Intl.NumberFormat().format(value || 0);
+    const setText = (id, value) => { document.getElementById(id).textContent = value; };
+
+    async function loadDashboard() {
+      try {
+        const [userResponse, reposResponse] = await Promise.all([
+          fetch(`${api}/users/${username}`),
+          fetch(`${api}/users/${username}/repos?sort=updated&per_page=100`)
+        ]);
+        if (!userResponse.ok || !reposResponse.ok) throw new Error('GitHub API request failed');
+        const user = await userResponse.json();
+        const repos = await reposResponse.json();
+
+        document.getElementById('avatar').src = user.avatar_url;
+        document.getElementById('avatar').alt = `${user.login} profile avatar`;
+        setText('profile-heading', user.name || user.login);
+        setText('login', `@${user.login}`);
+        setText('welcome-name', user.name || user.login);
+        setText('bio', user.bio || 'Curious developer learning, creating, and sharing projects.');
+        document.getElementById('profile-link').href = user.html_url;
+        if (user.location) { const el = document.getElementById('location'); el.classList.remove('d-none'); el.querySelector('span').textContent = user.location; }
+        if (user.company) { const el = document.getElementById('company'); el.classList.remove('d-none'); el.querySelector('span').textContent = user.company; }
+        if (user.created_at) { const el = document.getElementById('joined'); el.classList.remove('d-none'); el.querySelector('span').textContent = `Joined ${new Date(user.created_at).getFullYear()}`; }
+        setText('repos-count', number(user.public_repos));
+        setText('followers-count', number(user.followers));
+        setText('following-count', number(user.following));
+        const stars = repos.reduce((total, repo) => total + repo.stargazers_count, 0);
+        setText('stars-count', number(stars));
+        document.querySelectorAll('.stat-value').forEach(el => el.classList.remove('skeleton'));
+
+        const featured = repos.filter(repo => !repo.fork).slice(0, 5);
+        const list = document.getElementById('repo-list');
+        if (!featured.length) { list.innerHTML = '<p class="text-secondary small py-3 mb-0">No public repositories to show yet.</p>'; return; }
+        list.innerHTML = featured.map(repo => `
+          <article class="repo-item py-3">
+            <div class="d-flex justify-content-between gap-3">
+              <div class="min-w-0">
+                <a class="fw-semibold" href="${repo.html_url}">${escapeHtml(repo.name)}</a>
+                <p class="small text-secondary mb-2 mt-1">${escapeHtml(repo.description || 'No description provided.')}</p>
+                <div class="d-flex gap-3 small text-secondary">
+                  ${repo.language ? `<span><i class="repo-dot me-1" style="background:${languageColor(repo.language)}"></i>${escapeHtml(repo.language)}</span>` : ''}
+                  <span>☆ ${number(repo.stargazers_count)}</span><span>⑂ ${number(repo.forks_count)}</span>
+                </div>
+              </div>
+              <span class="small text-secondary text-nowrap">Updated ${relativeDate(repo.updated_at)}</span>
+            </div>
+          </article>`).join('');
+      } catch (error) {
+        document.getElementById('repo-list').innerHTML = '<p class="text-secondary small py-3 mb-0">Could not load live profile data. You can still visit <a href="https://github.com/astori-dev">your GitHub profile</a>.</p>';
+        document.querySelectorAll('.stat-value').forEach(el => { el.textContent = '—'; el.classList.remove('skeleton'); });
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    }
+    function relativeDate(date) {
+      const days = Math.max(0, Math.floor((Date.now() - new Date(date).getTime()) / 86400000));
+      if (days < 1) return 'today';
+      if (days === 1) return 'yesterday';
+      if (days < 30) return `${days} days ago`;
+      if (days < 365) return `${Math.floor(days / 30)} months ago`;
+      return `${Math.floor(days / 365)} years ago`;
+    }
+    function languageColor(language) {
+      return ({JavaScript:'#f1e05a',TypeScript:'#3178c6',Python:'#3572A5',HTML:'#e34c26',CSS:'#563d7c',Ruby:'#701516',Go:'#00ADD8',Rust:'#dea584',Java:'#b07219',Shell:'#89e051'})[language] || '#8b949e';
+    }
+    loadDashboard();
+  </script>
+</body>
+</html>
